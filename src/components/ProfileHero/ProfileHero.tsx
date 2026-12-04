@@ -3,6 +3,7 @@ import { ArrowDownRight, FileText, Mail, MapPin } from 'lucide-react';
 import { siGithub } from 'simple-icons';
 import { personalInfo } from '../../data/personalInfo';
 import { DottedMatrix } from '../DottedMatrix/DottedMatrix';
+import { HeroIntroAnimation } from '../HeroIntroAnimation/HeroIntroAnimation';
 
 export function ProfileHero() {
   const hasEmail = !personalInfo.email.startsWith('[ADD');
@@ -14,6 +15,10 @@ export function ProfileHero() {
       className="relative overflow-hidden px-5 py-12 sm:px-8 sm:py-16"
     >
       <DottedMatrix />
+
+      <div className="relative z-10">
+        <HeroIntroAnimation />
+      </div>
 
       <div className="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-center">
