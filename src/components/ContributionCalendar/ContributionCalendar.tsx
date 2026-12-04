@@ -31,11 +31,13 @@ export function ContributionCalendar({ username }: ContributionCalendarProps) {
   const [total, setTotal] = useState<number | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
+  const [activeDay, setActiveDay] = useState<ContributionDay | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
     setError(null);
+    setActiveDay(null);
 
     fetch(`https://github-contributions-api.jogruber.de/v4/${username}?y=${year}`)
       .then((res) => {
@@ -61,73 +63,118 @@ export function ContributionCalendar({ username }: ContributionCalendarProps) {
     };
   }, [username, year]);
 
-  // Group flat day list into 7-day columns (weeks)
   const weeks: ContributionDay[][] = [];
   for (let i = 0; i < days.length; i += 7) {
     weeks.push(days.slice(i, i + 7));
   }
 
   return (
-    <div className="rounded border border-[var(--grid-border)] bg-[var(--bg-surface)] p-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="font-mono text-xs text-[var(--text-primary)]">
-          {loading
-            ? 'Loading contributions...'
-            : error
-              ? 'Contribution data unavailable'
-              : `${total ?? 0} contributions in ${year}`}
-        </p>
+    <div className="rounded-[var(--radius-lg)] border border-[var(--grid-border)] bg-[var(--bg-surface)] p-4 shadow-[var(--shadow-subtle)] sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-baseline gap-2">
+          <p className="text-sm font-semibold text-[var(--text-primary)]">
+            {loading
+              ? 'Loading contributions...'
+              : error
+                ? 'Contribution data unavailable'
+                : `${(total ?? 0).toLocaleString()} contributions`}
+          </p>
+          {!loading && !error && (
+            <span className="font-mono text-[11px] text-[var(--text-secondary)]">
+              in {year}
+            </span>
+          )}
+        </div>
 
-        <div className="flex items-center gap-1" role="group" aria-label="Select contribution year">
-          {YEARS.map((y) => (
-            <button
-              key={y}
-              type="button"
-              onClick={() => setYear(y)}
-              className={`rounded border px-2 py-0.5 font-mono text-[11px] transition-colors ${
-                year === y
-                  ? 'border-[var(--accent-green)] bg-[var(--accent-green-soft)] text-[var(--accent-green)]'
-                  : 'border-[var(--grid-border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-              }`}
-            >
-              {y}
-            </button>
-          ))}
+        <div
+          className="flex items-center gap-1 rounded-[var(--radius-sm)] border border-[var(--grid-border)] bg-[var(--bg-main)] p-0.5"
+          role="group"
+          aria-label="Select contribution year"
+        >
+          {YEARS.map((y) => {
+            const isActive = year === y;
+            return (
+              <button
+                key={y}
+                type="button"
+                onClick={() => setYear(y)}
+                aria-pressed={isActive}
+                className={`rounded-[3px] px-2.5 py-1 font-mono text-[11px] font-medium transition-all ${
+                  isActive
+                    ? 'bg-[var(--accent-green)] text-white shadow-[var(--shadow-subtle)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                {y}
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      <div className="mt-3 overflow-x-auto pb-1">
+      <div className="mt-4 overflow-x-auto pb-1.5">
         {loading ? (
-          <div className="h-[88px] w-full animate-pulse rounded bg-[var(--bg-secondary)]" />
+          <div className="h-[96px] w-full animate-pulse rounded-[var(--radius-sm)] bg-[var(--bg-secondary)]" />
         ) : error ? (
-          <div className="flex h-[88px] items-center justify-center rounded border border-dashed border-[var(--grid-border)] px-4 text-center font-mono text-xs text-[var(--text-secondary)]">
+          <div className="flex h-[96px] items-center justify-center rounded-[var(--radius-sm)] border border-dashed border-[var(--grid-border)] px-4 text-center font-mono text-xs text-[var(--text-secondary)]">
             {error}
           </div>
         ) : (
-          <div className="inline-flex gap-[3px]" role="grid" aria-label={`GitHub contributions for ${year}`}>
+          <div
+            className="inline-flex gap-[3.5px]"
+            role="grid"
+            aria-label={`GitHub contributions for ${year}`}
+          >
             {weeks.map((week, wIdx) => (
-              <div key={wIdx} className="flex flex-col gap-[3px]">
-                {week.map((day) => (
-                  <span
-                    key={day.date}
-                    title={`${day.count} contribution${day.count === 1 ? '' : 's'} on ${day.date}`}
-                    className={`h-[10px] w-[10px] rounded-[2px] ${LEVEL_CLASSES[day.level]}`}
-                  />
-                ))}
+              <div key={wIdx} className="flex flex-col gap-[3.5px]">
+                {week.map((day) => {
+                  const isFocused = activeDay?.date === day.date;
+                  return (
+                    <button
+                      key={day.date}
+                      type="button"
+                      onMouseEnter={() => setActiveDay(day)}
+                      onMouseLeave={() => setActiveDay(null)}
+                      onFocus={() => setActiveDay(day)}
+                      onBlur={() => setActiveDay(null)}
+                      onClick={() => setActiveDay(day)}
+                      aria-label={`${day.count} contribution${day.count === 1 ? '' : 's'} on ${day.date}`}
+                      className={`h-[11px] w-[11px] rounded-[2.5px] transition-transform duration-150 focus:outline-none ${LEVEL_CLASSES[day.level]} ${
+                        isFocused
+                          ? 'scale-125 ring-2 ring-[var(--accent-green)] ring-offset-1 ring-offset-[var(--bg-surface)]'
+                          : 'hover:scale-125'
+                      }`}
+                    />
+                  );
+                })}
               </div>
             ))}
           </div>
         )}
       </div>
 
-      <div className="mt-2.5 flex items-center justify-end gap-1.5 font-mono text-[10px] text-[var(--text-secondary)]">
-        <span>Less</span>
-        {([0, 1, 2, 3, 4] as const).map((lvl) => (
-          <span key={lvl} className={`h-[10px] w-[10px] rounded-[2px] ${LEVEL_CLASSES[lvl]}`} />
-        ))}
-        <span>More</span>
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--grid-border)] pt-2.5">
+        <p className="min-h-[1rem] font-mono text-[11px] text-[var(--text-secondary)]" aria-live="polite">
+          {activeDay ? (
+            <>
+              <span className="font-medium text-[var(--text-primary)]">
+                {activeDay.count} contribution{activeDay.count === 1 ? '' : 's'}
+              </span>{' '}
+              on {activeDay.date}
+            </>
+          ) : (
+            <span>Hover or focus any square to inspect date &amp; count</span>
+          )}
+        </p>
+
+        <div className="flex items-center gap-1.5 font-mono text-[10px] text-[var(--text-secondary)]">
+          <span>Less</span>
+          {([0, 1, 2, 3, 4] as const).map((lvl) => (
+            <span key={lvl} className={`h-[10px] w-[10px] rounded-[2px] ${LEVEL_CLASSES[lvl]}`} />
+          ))}
+          <span>More</span>
+        </div>
       </div>
     </div>
   );
 }
-
