@@ -13,7 +13,7 @@ interface GitHubRepo {
   stargazers_count: number;
 }
 
-const GITHUB_USERNAME = 'Kashifhussain241';
+const GITHUB_USERNAME = personalInfo.githubUsername;
 
 export function GitHub() {
   const [repos, setRepos] = useState<GitHubRepo[]>([]);

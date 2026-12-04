@@ -119,7 +119,7 @@ export function Resources() {
                     LinkedIn
                   </p>
                   <p className="truncate font-mono text-[11px] text-[var(--text-secondary)]">
-                    in/kashif-hussain-8b131a299
+                    {personalInfo.linkedinDisplayName}
                   </p>
                 </div>
               </div>
@@ -143,7 +143,7 @@ export function Resources() {
                     GitHub
                   </p>
                   <p className="truncate font-mono text-[11px] text-[var(--text-secondary)]">
-                    @Kashifhussain241
+                    {personalInfo.githubUsername}
                   </p>
                 </div>
               </div>
