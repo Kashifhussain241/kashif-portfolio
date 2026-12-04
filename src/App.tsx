@@ -29,10 +29,10 @@ export function App() {
 
       <ParticleBackground />
 
-      <div className="relative z-10 mx-auto min-h-screen max-w-[768px] border-x border-[var(--grid-border)] bg-[var(--bg-main)]/85">
+      <div className="relative z-10 flex min-h-screen w-full flex-col bg-[var(--bg-main)]/85">
         <Navbar theme={theme} onToggleTheme={toggleTheme} />
 
-        <main id="main-content" tabIndex={-1}>
+        <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-5xl flex-1 border-x border-[var(--grid-border)]">
           <ProfileHero />
           <HatchDivider />
           <About />
@@ -55,7 +55,9 @@ export function App() {
           <HatchDivider />
         </main>
 
-        <Footer />
+        <div className="mx-auto w-full max-w-5xl border-x border-[var(--grid-border)]">
+          <Footer />
+        </div>
       </div>
     </div>
   );
