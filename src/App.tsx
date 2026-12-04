@@ -1,0 +1,64 @@
+import { Footer } from './components/Footer/Footer';
+import { HatchDivider } from './components/HatchDivider/HatchDivider';
+import { Navbar } from './components/Navbar/Navbar';
+import { ParticleBackground } from './components/ParticleBackground/ParticleBackground';
+import { ProfileHero } from './components/ProfileHero/ProfileHero';
+import { useTheme } from './hooks/useTheme';
+import { About } from './sections/About/About';
+import { Contact } from './sections/Contact/Contact';
+import { Experience } from './sections/Experience/Experience';
+import { GitHub } from './sections/GitHub/GitHub';
+import { Organizations } from './sections/Organizations/Organizations';
+import { Playground } from './sections/Playground/Playground';
+import { Projects } from './sections/Projects/Projects';
+import { Resources } from './sections/Resources/Resources';
+import { Skills } from './sections/Skills/Skills';
+
+export function App() {
+  const { theme, toggleTheme } = useTheme();
+
+  return (
+    <div className="viewport-grid-bg relative min-h-screen w-full text-[var(--text-primary)]">
+      {/* Skip-to-main for keyboard users */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:border focus:border-[var(--accent-green)] focus:bg-[var(--bg-surface)] focus:px-3 focus:py-1.5 focus:font-mono focus:text-xs focus:text-[var(--accent-green)]"
+      >
+        Skip to main content
+      </a>
+
+      <ParticleBackground />
+
+      <div className="relative z-10 mx-auto min-h-screen max-w-[768px] border-x border-[var(--grid-border)] bg-[var(--bg-main)]/85">
+        <Navbar theme={theme} onToggleTheme={toggleTheme} />
+
+        <main id="main-content" tabIndex={-1}>
+          <ProfileHero />
+          <HatchDivider />
+          <About />
+          <HatchDivider />
+          <Skills />
+          <HatchDivider />
+          <GitHub />
+          <HatchDivider />
+          <Experience />
+          <HatchDivider />
+          <Organizations />
+          <HatchDivider />
+          <Projects />
+          <HatchDivider />
+          <Playground />
+          <HatchDivider />
+          <Resources />
+          <HatchDivider />
+          <Contact />
+          <HatchDivider />
+        </main>
+
+        <Footer />
+      </div>
+    </div>
+  );
+}
+
+export default App;
