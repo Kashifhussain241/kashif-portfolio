@@ -8,16 +8,18 @@
   background-position: top center;
 }
 
-/* Dotted matrix pattern for hero background */
+/* Sophisticated dotted matrix pattern for hero background */
 .dotted-matrix-bg {
-  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
-  background-size: 16px 16px;
+  background-image: radial-gradient(var(--dot-color) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+  mask-image: radial-gradient(ellipse 85% 85% at 50% 45%, #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 45%, #000 55%, transparent 100%);
 }
 
 /* Diagonal hatch separator between major sections */
 .hatch-divider {
   width: 100%;
-  height: 14px;
+  height: 12px;
   border-top: 1px solid var(--grid-border);
   border-bottom: 1px solid var(--grid-border);
   background-image: repeating-linear-gradient(
@@ -28,4 +30,3 @@
     var(--hatch-color) 6px
   );
 }
-

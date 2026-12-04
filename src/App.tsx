@@ -1,3 +1,4 @@
+import { MotionConfig } from 'framer-motion';
 import { Footer } from './components/Footer/Footer';
 import { HatchDivider } from './components/HatchDivider/HatchDivider';
 import { Navbar } from './components/Navbar/Navbar';
@@ -18,6 +19,7 @@ export function App() {
   const { theme, toggleTheme } = useTheme();
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="viewport-grid-bg relative min-h-screen w-full text-[var(--text-primary)]">
       {/* Skip-to-main for keyboard users */}
       <a
@@ -60,6 +62,7 @@ export function App() {
         </div>
       </div>
     </div>
+    </MotionConfig>
   );
 }
 
