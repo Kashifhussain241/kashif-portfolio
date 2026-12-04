@@ -1,3 +1,6 @@
+import drovbyImage from '../assets/images/drovby.png';
+import tjsportImage from '../assets/images/tjsport.png';
+
 export interface ProjectEntry {
   id: string;
   number: string;
@@ -13,6 +16,7 @@ export interface ProjectEntry {
   solution: string;
   repoUrl?: string;
   liveUrl?: string;
+  image?: string;
 }
 
 export const projects: ProjectEntry[] = [
@@ -42,6 +46,7 @@ export const projects: ProjectEntry[] = [
       'Coordinating multiple interconnected administrative modules (vehicles, maintenance, mechanics, gas stations) with consistent state and validation.',
     solution:
       'Structured modular feature views with typed TypeScript API contracts and unified form/table patterns.',
+    image: drovbyImage,
   },
   {
     id: 'tj-sports-complex',
@@ -68,6 +73,7 @@ export const projects: ProjectEntry[] = [
       'Handling multi-step booking, membership, and tournament registration workflows cleanly for administrators.',
     solution:
       'Designed clear administrative dashboards with structured status tracking and validation.',
+    image: tjsportImage,
   },
   {
     id: 'personal-developer-portfolio',

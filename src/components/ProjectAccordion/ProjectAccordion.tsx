@@ -49,17 +49,27 @@ export function ProjectAccordion({ project, defaultOpen = false }: ProjectAccord
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <div className="space-y-4 pb-5 pl-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-              <div className="flex flex-wrap gap-1.5">
-                {project.technologies.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-[var(--radius-sm)] border border-[var(--grid-border)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--text-primary)]"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
+              <div className="space-y-4 pb-5 pl-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                {project.image && (
+                  <div className="overflow-hidden rounded-[var(--radius-md)] border border-[var(--grid-border)] bg-[var(--bg-surface)]">
+                    <img
+                      src={project.image}
+                      alt={`${project.title} preview`}
+                      className="block h-auto w-full object-cover"
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+                <div className="flex flex-wrap gap-1.5">
+                  {project.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-[var(--radius-sm)] border border-[var(--grid-border)] bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--text-primary)]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
 
               <div className="space-y-2 max-w-[68ch]">
                 <p className="text-[14px] font-normal leading-[1.65] text-[var(--text-primary)] sm:text-[15px]">
