@@ -1,3 +1,15 @@
+export interface ProfileDetail {
+  index: string;
+  label: string;
+  value: string;
+}
+
+export interface CoreFocusCapability {
+  index: string;
+  title: string;
+  description: string;
+}
+
 export const personalInfo = {
   name: 'Kashif Hussain',
   title: 'Full-Stack Software Engineer',
@@ -12,16 +24,67 @@ export const personalInfo = {
   whatsapp: '[ADD WHATSAPP LINK]',
   resumeUrl: '/Kashif-Hussain-CV.pdf',
   aboutParagraphs: [
-    "Hi, I'm Kashif Hussain, a Software Engineering graduate and Full-Stack Developer based in Pakistan. I enjoy designing and developing modern web applications, building backend APIs, and connecting frontend applications with reliable database systems.",
-    'My experience includes React.js, JavaScript, C#, ASP.NET Core, SQL Server, and MySQL. I focus on practical software engineering, clean architecture, responsive interfaces, and maintainable application development.',
+    "I'm Kashif Hussain, a Software Engineering graduate and Full-Stack Developer based in Pakistan. I enjoy designing and developing modern web applications, building scalable backend APIs, and connecting frontend applications with reliable database systems.",
+    'My technical experience includes React.js, JavaScript, TypeScript, C#, ASP.NET Core, SQL Server, and MySQL. I focus on practical software engineering, clean architecture, responsive interfaces, and maintainable application development.',
   ],
-  careerHighlights: [
-    'React frontend development',
-    'ASP.NET Core API development and integration',
-    'SQL Server and MySQL database integration',
-    'Administrative dashboards and business applications',
-    'Authentication and authorization workflows',
-    'Reporting and CRUD functionality',
-  ],
+  profileDetails: [
+    {
+      index: '01',
+      label: 'EDUCATION',
+      value: 'BS Software Engineering',
+    },
+    {
+      index: '02',
+      label: 'LOCATION',
+      value: 'Islamabad / Rawalpindi, Pakistan',
+    },
+    {
+      index: '03',
+      label: 'PRIMARY STACK',
+      value: 'React.js · TypeScript · JavaScript · ASP.NET Core · SQL Server',
+    },
+    {
+      index: '04',
+      label: 'PROFESSIONAL FOCUS',
+      value: 'Full-Stack Software Development',
+    },
+  ] as ProfileDetail[],
+  coreFocusCapabilities: [
+    {
+      index: '01',
+      title: 'Frontend Development',
+      description:
+        'Building responsive and interactive web applications using React.js, JavaScript, and TypeScript.',
+    },
+    {
+      index: '02',
+      title: 'Backend Engineering',
+      description:
+        'Developing RESTful APIs, application logic, and backend services using C# and ASP.NET Core.',
+    },
+    {
+      index: '03',
+      title: 'Database Engineering',
+      description:
+        'Designing relational databases, writing SQL queries, and integrating SQL Server and MySQL.',
+    },
+    {
+      index: '04',
+      title: 'Full-Stack Applications',
+      description:
+        'Connecting frontend applications with backend services and reliable database systems.',
+    },
+    {
+      index: '05',
+      title: 'Authentication & Security',
+      description:
+        'Implementing authentication, authorization, and secure application workflows.',
+    },
+    {
+      index: '06',
+      title: 'Business Applications',
+      description:
+        'Developing administrative dashboards, CRUD functionality, and reporting systems.',
+    },
+  ] as CoreFocusCapability[],
 } as const;
-
