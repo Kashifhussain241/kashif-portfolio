@@ -12,14 +12,18 @@ export function Skills() {
           <div>
             <div className="flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-green)]" />
-              <h2
-                id="skills-heading"
-                className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--text-secondary)]"
-              >
-                Technical Skills
-              </h2>
+              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--text-secondary)]">
+                Stack &amp; Tooling
+              </span>
             </div>
-            <p className="mt-2 max-w-[60ch] text-sm text-[var(--text-primary)]">
+            <h2
+              id="skills-heading"
+              className="mt-2 font-bold tracking-[-0.03em] text-[var(--text-primary)]"
+              style={{ fontSize: 'var(--heading-md)', lineHeight: 1.2 }}
+            >
+              Technical Skills
+            </h2>
+            <p className="mt-2 max-w-[60ch] text-[14px] leading-[1.6] text-[var(--text-secondary)] sm:text-[15px]">
               Core languages, frameworks, databases, and developer tools used across full-stack
               web applications.
             </p>

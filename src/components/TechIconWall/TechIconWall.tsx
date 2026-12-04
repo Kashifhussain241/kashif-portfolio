@@ -44,10 +44,10 @@ export function TechIconWall({ groups }: TechIconWallProps) {
                   className="h-2.5 w-2.5 shrink-0 rounded-full"
                   style={{ backgroundColor: selectedItem.brandColor }}
                 />
-                <span className="font-mono text-xs font-semibold text-[var(--text-primary)]">
+                <span className="text-[13px] font-semibold text-[var(--text-primary)]">
                   {selectedItem.name}
                 </span>
-                <span className="text-xs leading-relaxed text-[var(--text-secondary)]">
+                <span className="text-xs font-normal leading-relaxed text-[var(--text-secondary)]">
                   — {selectedItem.description}
                 </span>
               </div>

@@ -6,14 +6,20 @@ export function Projects() {
   return (
     <section id="projects" className="px-5 py-10 sm:px-8" aria-labelledby="projects-heading">
       <SectionReveal>
-        <div className="flex items-baseline justify-between">
-          <div className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-green)]" />
+        <div className="flex items-end justify-between">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent-green)]" />
+              <span className="font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--text-secondary)]">
+                Work
+              </span>
+            </div>
             <h2
               id="projects-heading"
-              className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--text-secondary)]"
+              className="mt-2 font-bold tracking-[-0.03em] text-[var(--text-primary)]"
+              style={{ fontSize: 'var(--heading-md)', lineHeight: 1.2 }}
             >
-              Projects
+              Selected Projects
             </h2>
           </div>
           <span className="font-mono text-[11px] text-[var(--text-secondary)]">

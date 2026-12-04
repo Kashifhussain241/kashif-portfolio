@@ -47,21 +47,21 @@ export function ProfileHero() {
           >
             <div className="flex flex-wrap items-center gap-2.5">
               <h1
-                className="font-semibold tracking-tight text-[var(--text-primary)]"
+                className="font-bold tracking-[-0.04em] text-[var(--text-primary)]"
                 style={{ fontSize: 'var(--text-hero)', lineHeight: 1.15 }}
               >
                 {personalInfo.name}
               </h1>
-              <span className="rounded-[var(--radius-sm)] border border-[var(--accent-gold)]/40 bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--text-secondary)] shadow-[var(--shadow-subtle)]">
+              <span className="rounded-[var(--radius-sm)] border border-[var(--accent-gold)]/40 bg-[var(--bg-surface)] px-2 py-0.5 font-mono text-[11px] font-normal tracking-wide text-[var(--text-secondary)] shadow-[var(--shadow-subtle)]">
                 Updated {personalInfo.lastUpdated}
               </span>
             </div>
 
-            <p className="mt-1.5 text-sm font-medium text-[var(--accent-green-deep)] sm:text-base">
+            <p className="mt-1.5 text-[15px] font-semibold leading-normal text-[var(--accent-green-deep)] sm:text-[17px]">
               {personalInfo.title}
             </p>
 
-            <p className="mt-1.5 flex items-center gap-1.5 font-mono text-xs text-[var(--text-secondary)]">
+            <p className="mt-1.5 flex items-center gap-1.5 text-[13px] font-normal leading-normal text-[var(--text-secondary)]">
               <MapPin className="h-3.5 w-3.5 text-[var(--accent-green)]" />
               <span>{personalInfo.location}</span>
             </p>
@@ -79,7 +79,7 @@ export function ProfileHero() {
           <a
             href={personalInfo.resumeUrl}
             download
-            className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--grid-border)] bg-[var(--bg-surface)] px-3.5 py-2 font-mono text-xs font-medium text-[var(--text-primary)] shadow-[var(--shadow-subtle)] transition-all hover:border-[var(--accent-green)] hover:text-[var(--accent-green)]"
+            className="inline-flex items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--grid-border)] bg-[var(--bg-surface)] px-3.5 py-2 text-[13px] font-semibold text-[var(--text-primary)] shadow-[var(--shadow-subtle)] transition-all hover:border-[var(--accent-green)] hover:text-[var(--accent-green)]"
           >
             <FileText className="h-3.5 w-3.5" />
             <span>Resume</span>
@@ -87,7 +87,7 @@ export function ProfileHero() {
         ) : (
           <span
             title="Resume PDF will be linked once supplied"
-            className="inline-flex cursor-not-allowed items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--grid-border)] bg-[var(--bg-surface)] px-3.5 py-2 font-mono text-xs text-[var(--text-secondary)] opacity-85"
+            className="inline-flex cursor-not-allowed items-center gap-2 rounded-[var(--radius-sm)] border border-[var(--grid-border)] bg-[var(--bg-surface)] px-3.5 py-2 text-[13px] font-medium text-[var(--text-secondary)] opacity-85"
           >
             <FileText className="h-3.5 w-3.5" />
             <span>Resume {personalInfo.resumeUrl}</span>
@@ -96,13 +96,13 @@ export function ProfileHero() {
 
         <a
           href="#projects"
-          className="group inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--accent-green-deep)] bg-[var(--accent-green)] px-4 py-2 font-mono text-xs font-medium text-white shadow-[var(--shadow-subtle)] transition-all hover:bg-[var(--accent-green-deep)]"
+          className="group inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--accent-green-deep)] bg-[var(--accent-green)] px-4 py-2 text-[13px] font-semibold text-white shadow-[var(--shadow-subtle)] transition-all hover:bg-[var(--accent-green-deep)]"
         >
           <span>View Projects</span>
           <ArrowDownRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
         </a>
 
-        <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-[var(--text-secondary)] sm:ml-auto">
+        <div className="flex flex-wrap items-center gap-2 text-[13px] font-semibold text-[var(--text-secondary)] sm:ml-auto">
           {hasEmail ? (
             <a
               href={`mailto:${personalInfo.email}`}
@@ -112,7 +112,7 @@ export function ProfileHero() {
               <span>Email</span>
             </a>
           ) : (
-            <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--grid-border)] bg-[var(--bg-surface)] px-2.5 py-1.5">
+            <span className="inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--grid-border)] bg-[var(--bg-surface)] px-2.5 py-1.5 font-medium">
               <Mail className="h-3.5 w-3.5" />
               <span>{personalInfo.email}</span>
             </span>

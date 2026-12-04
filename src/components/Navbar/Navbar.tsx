@@ -60,9 +60,9 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className={`relative rounded-[var(--radius-sm)] px-2.5 py-1.5 font-mono text-[11px] transition-colors ${
+                className={`relative rounded-[var(--radius-sm)] px-2.5 py-1.5 text-[13px] font-medium tracking-[-0.01em] transition-colors ${
                   isActive
-                    ? 'font-medium text-[var(--accent-green-deep)]'
+                    ? 'font-semibold text-[var(--accent-green-deep)]'
                     : 'text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)]/70 hover:text-[var(--text-primary)]'
                 }`}
               >
@@ -195,9 +195,9 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                     key={item.id}
                     href={`#${item.id}`}
                     onClick={() => setMobileOpen(false)}
-                    className={`rounded-[var(--radius-sm)] px-2.5 py-2 font-mono text-xs transition-colors ${
+                    className={`rounded-[var(--radius-sm)] px-2.5 py-2 text-[13px] font-medium transition-colors ${
                       isActive
-                        ? 'bg-[var(--accent-green-light)] font-medium text-[var(--accent-green-deep)]'
+                        ? 'bg-[var(--accent-green-light)] font-semibold text-[var(--accent-green-deep)]'
                         : 'text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)] hover:text-[var(--text-primary)]'
                     }`}
                   >

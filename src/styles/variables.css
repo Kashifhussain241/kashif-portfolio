@@ -24,10 +24,20 @@
   --hatch-color: rgba(32, 41, 35, 0.06);
 
   /* Typography Scale */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-primary: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: var(--font-primary);
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --text-hero: clamp(1.5rem, 2.5vw + 0.75rem, 2.125rem);
-  --text-section: clamp(0.7rem, 0.25vw + 0.65rem, 0.75rem);
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+
+  --heading-sm: clamp(1.125rem, 1.4vw + 0.75rem, 1.375rem);
+  --heading-md: clamp(1.375rem, 1.8vw + 0.85rem, 1.75rem);
+  --heading-lg: clamp(1.75rem, 2.2vw + 1.1rem, 2.375rem);
+  --text-hero: var(--heading-lg);
+  --text-section: var(--heading-md);
 
   /* Layout & Radii */
   --content-max-width: 1024px;

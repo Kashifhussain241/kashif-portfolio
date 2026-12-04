@@ -23,7 +23,7 @@ export function ProjectAccordion({ project, defaultOpen = false }: ProjectAccord
           <span className="font-mono text-[11px] font-medium text-[var(--accent-gold)]">
             {project.number}
           </span>
-          <span className="truncate text-sm font-medium text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-green)] sm:text-[15px]">
+          <span className="truncate text-[17px] font-bold leading-[1.3] tracking-[-0.02em] text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-green)] sm:text-[20px]">
             {project.title}
           </span>
         </div>
@@ -62,8 +62,10 @@ export function ProjectAccordion({ project, defaultOpen = false }: ProjectAccord
               </div>
 
               <div className="space-y-2 max-w-[68ch]">
-                <p className="text-[13px] text-[var(--text-primary)]">{project.overview}</p>
-                <p>
+                <p className="text-[14px] font-normal leading-[1.65] text-[var(--text-primary)] sm:text-[15px]">
+                  {project.overview}
+                </p>
+                <p className="text-[13px] leading-[1.6]">
                   <span className="font-mono text-[11px] font-medium text-[var(--accent-green-deep)]">
                     Objective:{' '}
                   </span>

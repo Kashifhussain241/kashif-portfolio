@@ -38,11 +38,11 @@ export function SkillCategory({ group, selectedItem, onSelectItem }: SkillCatego
                 <span className="font-mono text-[10px] font-medium text-[var(--accent-gold)]">
                   {group.index}
                 </span>
-                <h3 className="text-sm font-semibold tracking-tight text-[var(--text-primary)]">
+                <h3 className="text-sm font-bold tracking-[-0.01em] text-[var(--text-primary)]">
                   {group.category}
                 </h3>
               </div>
-              <p className="mt-1 text-[13px] leading-relaxed text-[var(--text-secondary)]">
+              <p className="mt-1 text-[13px] font-normal leading-[1.5] text-[var(--text-secondary)]">
                 {group.description}
               </p>
             </div>
