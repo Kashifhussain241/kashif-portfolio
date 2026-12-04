@@ -1,0 +1,63 @@
+import { motion } from 'framer-motion';
+import { useState } from 'react';
+import type { SkillItem } from '../../data/skills';
+import { staggerItem } from '../MotionPrimitives/MotionPrimitives';
+import { TechnologyTooltip } from './TechnologyTooltip';
+
+interface TechnologyItemProps {
+  item: SkillItem;
+  isSelected: boolean;
+  onSelect: (item: SkillItem) => void;
+}
+
+export function TechnologyItem({ item, isSelected, onSelect }: TechnologyItemProps) {
+  const [hovered, setHovered] = useState(false);
+
+  const handleActivate = () => {
+    setHovered(true);
+    onSelect(item);
+  };
+
+  return (
+    <motion.div variants={staggerItem} className="relative">
+      <TechnologyTooltip
+        visible={hovered}
+        name={item.name}
+        description={item.description}
+      />
+
+      <button
+        type="button"
+        onMouseEnter={handleActivate}
+        onMouseLeave={() => setHovered(false)}
+        onFocus={handleActivate}
+        onBlur={() => setHovered(false)}
+        onClick={() => onSelect(item)}
+        aria-label={`${item.name}: ${item.description}`}
+        className={`group flex h-11 w-11 items-center justify-center rounded-[var(--radius-md)] border transition-all duration-200 sm:h-12 sm:w-12 ${
+          isSelected
+            ? 'border-[var(--accent-green)] bg-[var(--bg-surface-tint)] shadow-[var(--shadow-card)] -translate-y-0.5'
+            : 'border-[var(--grid-border)] bg-[var(--bg-main)] shadow-[var(--shadow-subtle)] hover:-translate-y-0.5 hover:border-[var(--accent-green)] hover:bg-[var(--bg-surface-tint)] hover:shadow-[var(--shadow-card)]'
+        }`}
+      >
+        {item.svgPath ? (
+          <svg
+            viewBox="0 0 24 24"
+            className="h-5 w-5 transition-transform duration-200 group-hover:scale-110"
+            style={{ fill: hovered || isSelected ? item.brandColor : 'currentColor' }}
+            aria-hidden="true"
+          >
+            <path d={item.svgPath} />
+          </svg>
+        ) : (
+          <span
+            className="font-mono text-xs font-semibold tracking-tight transition-transform duration-200 group-hover:scale-105"
+            style={{ color: hovered || isSelected ? item.brandColor : 'var(--text-primary)' }}
+          >
+            {item.badge}
+          </span>
+        )}
+      </button>
+    </motion.div>
+  );
+}
