@@ -33,10 +33,6 @@ export function CursorBubbleEffect() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
-    if (prefersReducedMotion || !hasFinePointer) return;
-
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -80,19 +76,19 @@ export function CursorBubbleEffect() {
 
     const spawnBubble = (x: number, y: number) => {
       if (particles.length >= MAX_PARTICLES) return;
-      const offsetX = (Math.random() - 0.5) * 26;
-      const offsetY = (Math.random() - 0.5) * 26;
-      const baseRadius = 4 + Math.random() * 7;
+      const offsetX = (Math.random() - 0.5) * 28;
+      const offsetY = (Math.random() - 0.5) * 28;
+      const baseRadius = 6 + Math.random() * 9;
       particles.push({
         x: x + offsetX,
         y: y + offsetY,
-        vx: (Math.random() - 0.5) * 0.55,
-        vy: -0.45 - Math.random() * 0.85,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: -0.6 - Math.random() * 0.9,
         radius: baseRadius,
-        maxRadius: baseRadius * (1.25 + Math.random() * 0.35),
-        alpha: 0.38 + Math.random() * 0.22,
+        maxRadius: baseRadius * (1.3 + Math.random() * 0.4),
+        alpha: 0.6 + Math.random() * 0.25,
         life: 0,
-        maxLife: 48 + Math.random() * 28,
+        maxLife: 52 + Math.random() * 28,
         color: randomColor(),
         kind: 'bubble',
       });
@@ -225,7 +221,8 @@ export function CursorBubbleEffect() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[5]"
+      className="pointer-events-none fixed inset-0 z-40"
     />
   );
 }
+

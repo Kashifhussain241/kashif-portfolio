@@ -20,7 +20,7 @@ export function App() {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion="never">
     <div className="viewport-grid-bg relative min-h-screen w-full text-[var(--text-primary)]">
       {/* Skip-to-main for keyboard users */}
       <a
