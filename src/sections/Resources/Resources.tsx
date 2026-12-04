@@ -1,4 +1,4 @@
-﻿import { ArrowUpRight, Download, Eye, FileText } from 'lucide-react';
+import { ArrowUpRight, Download, Eye, FileText } from 'lucide-react';
 import { siGithub, siWhatsapp } from 'simple-icons';
 import tjSportsScreenshot from '../../assets/images/tjsport.png';
 import { SectionReveal } from '../../components/MotionPrimitives/MotionPrimitives';

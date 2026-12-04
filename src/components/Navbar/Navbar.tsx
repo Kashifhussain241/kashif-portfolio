@@ -40,19 +40,21 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[var(--grid-border)] bg-[var(--bg-main)]/85 backdrop-blur-md transition-colors duration-200">
-      <div className="mx-auto flex h-[var(--header-height)] max-w-5xl items-center justify-between gap-2 px-4 sm:px-6">
-        <div className="flex items-center gap-3">
+    <header className="sticky top-0 z-30 border-b border-[var(--grid-border)] bg-[var(--bg-main)]/90 backdrop-blur-md transition-colors duration-200">
+      <div className="mx-auto flex h-[var(--header-height)] max-w-5xl items-center justify-between gap-2 px-3 sm:px-6">
+        {/* LEFT: Extreme top-left Clock + Date + Brand */}
+        <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+          <DigitalClock />
+          <span className="h-5 w-px bg-[var(--grid-border)]" aria-hidden="true" />
           <a
             href="#portfolio"
-            className="font-mono text-xs font-semibold tracking-tight text-[var(--text-primary)] transition-colors hover:text-[var(--accent-green)]"
+            className="text-[14px] font-bold tracking-[-0.02em] text-[var(--text-primary)] transition-colors hover:text-[var(--accent-green)] sm:text-[15px]"
           >
             kashif<span className="text-[var(--accent-green)]">.</span>dev
           </a>
-          <span className="hidden h-3.5 w-px bg-[var(--grid-border)] sm:inline-block" />
-          <DigitalClock />
         </div>
 
+        {/* CENTER: Navigation */}
         <nav className="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
@@ -60,7 +62,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className={`relative rounded-[var(--radius-sm)] px-2.5 py-1.5 text-[13px] font-medium tracking-[-0.01em] transition-colors ${
+                className={`relative rounded-[var(--radius-sm)] px-2.5 py-1.5 text-[12px] font-medium tracking-[-0.01em] transition-colors lg:text-[13px] ${
                   isActive
                     ? 'font-semibold text-[var(--accent-green-deep)]'
                     : 'text-[var(--text-secondary)] hover:bg-[var(--bg-secondary)]/70 hover:text-[var(--text-primary)]'
@@ -79,7 +81,8 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           })}
         </nav>
 
-        <div className="flex items-center gap-1.5">
+        {/* RIGHT: Info, GitHub, Theme Toggle, Mobile Menu */}
+        <div className="flex shrink-0 items-center gap-1.5">
           <div className="relative">
             <button
               type="button"
@@ -107,7 +110,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
                   aria-label="Quick profile information"
                   className="absolute right-0 mt-2 w-64 rounded-[var(--radius-md)] border border-[var(--grid-border)] bg-[var(--bg-surface)] p-3.5 shadow-[var(--shadow-card)]"
                 >
-                  <p className="font-mono text-xs font-semibold text-[var(--text-primary)]">
+                  <p className="text-xs font-bold text-[var(--text-primary)]">
                     {personalInfo.name}
                   </p>
                   <p className="text-xs text-[var(--text-secondary)]">{personalInfo.title}</p>

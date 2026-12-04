@@ -1,5 +1,4 @@
 import { MotionConfig } from 'framer-motion';
-import { CursorBubbleEffect } from './components/CursorBubbleEffect/CursorBubbleEffect';
 import { Footer } from './components/Footer/Footer';
 import { HatchDivider } from './components/HatchDivider/HatchDivider';
 import { Navbar } from './components/Navbar/Navbar';
@@ -31,7 +30,6 @@ export function App() {
       </a>
 
       <ParticleBackground />
-      <CursorBubbleEffect />
 
       <div className="relative z-10 flex min-h-screen w-full flex-col bg-[var(--bg-main)]/85">
         <Navbar theme={theme} onToggleTheme={toggleTheme} />

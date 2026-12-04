@@ -5,14 +5,15 @@ export function DigitalClock() {
 
   return (
     <div
-      className="flex items-center gap-2 font-mono text-[11px] text-[var(--text-secondary)]"
+      className="flex flex-col leading-tight"
       aria-label="Current local time and date"
     >
-      <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent-green)]" />
-      <span className="tabular-nums text-[var(--text-primary)]">{time}</span>
-      <span className="hidden sm:inline">·</span>
-      <span className="hidden sm:inline">{date}</span>
+      <span className="font-mono text-[11px] font-medium tabular-nums text-[var(--text-primary)]">
+        {time}
+      </span>
+      <span className="font-mono text-[10px] text-[var(--text-secondary)]">
+        {date}
+      </span>
     </div>
   );
 }
-

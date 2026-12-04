@@ -9,6 +9,12 @@ interface DustParticle {
   alpha: number;
 }
 
+function getParticleCount(width: number): number {
+  if (width >= 1024) return 110;
+  if (width >= 768) return 70;
+  return 40;
+}
+
 export function ParticleBackground() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -24,8 +30,6 @@ export function ParticleBackground() {
     let width = window.innerWidth;
     let height = window.innerHeight;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const isMobile = width < 768;
-    const count = isMobile ? 16 : 32;
 
     const resize = () => {
       width = window.innerWidth;
@@ -38,13 +42,14 @@ export function ParticleBackground() {
     };
     resize();
 
+    const count = getParticleCount(width);
     const particles: DustParticle[] = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.22,
-      vy: (Math.random() - 0.5) * 0.22,
-      size: 1 + Math.random() * 1.1, // 1px - 2.1px
-      alpha: 0.16 + Math.random() * 0.18,
+      vx: (Math.random() - 0.5) * 0.28,
+      vy: (Math.random() - 0.5) * 0.28,
+      size: Math.random() < 0.14 ? 2.5 : 1 + Math.random() * 1, // 1–2px normal, occasional ~2.5–3px
+      alpha: 0.35 + Math.random() * 0.3, // 0.35–0.65
     }));
 
     let mouseX = -9999;
@@ -74,32 +79,40 @@ export function ParticleBackground() {
 
       ctx.clearRect(0, 0, width, height);
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      const baseRgb = isDark ? '242, 244, 241' : '32, 41, 35';
+      const baseRgb = isDark ? '242, 244, 241' : '0, 0, 0';
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
 
-        // Subtle cursor repulsion
+        // Occasional subtle direction drift
+        if (Math.random() < 0.005) {
+          p.vx += (Math.random() - 0.5) * 0.08;
+          p.vy += (Math.random() - 0.5) * 0.08;
+          p.vx = Math.max(-0.35, Math.min(0.35, p.vx));
+          p.vy = Math.max(-0.35, Math.min(0.35, p.vy));
+        }
+
+        // Subtle cursor repulsion within small radius
         const dx = p.x - mouseX;
         const dy = p.y - mouseY;
         const dist = Math.hypot(dx, dy);
-        if (dist > 0 && dist < 80) {
-          const force = (80 - dist) / 80;
-          p.x += (dx / dist) * force * 0.6;
-          p.y += (dy / dist) * force * 0.6;
+        if (dist > 0 && dist < 70) {
+          const force = (70 - dist) / 70;
+          p.x += (dx / dist) * force * 0.55;
+          p.y += (dy / dist) * force * 0.55;
         }
 
         p.x += p.vx;
         p.y += p.vy;
 
-        if (p.x < -5) p.x = width + 5;
-        if (p.x > width + 5) p.x = -5;
-        if (p.y < -5) p.y = height + 5;
-        if (p.y > height + 5) p.y = -5;
+        if (p.x < -4) p.x = width + 4;
+        if (p.x > width + 4) p.x = -4;
+        if (p.y < -4) p.y = height + 4;
+        if (p.y > height + 4) p.y = -4;
 
         ctx.fillStyle = `rgba(${baseRgb}, ${p.alpha})`;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.size * 0.5, 0, Math.PI * 2);
         ctx.fill();
       }
 
