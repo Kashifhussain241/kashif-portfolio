@@ -8,7 +8,7 @@ export const personalInfo = {
   linkedin: 'https://www.linkedin.com/in/kashif-hussain-8b131a299/',
   email: '[ADD EMAIL]',
   whatsapp: '[ADD WHATSAPP LINK]',
-  resumeUrl: '[ADD ACTUAL CV PDF]',
+  resumeUrl: '/Kashif-Hussain-CV.pdf',
   aboutParagraphs: [
     "Hi, I'm Kashif Hussain, a Software Engineering graduate and Full-Stack Developer based in Pakistan. I enjoy designing and developing modern web applications, building backend APIs, and connecting frontend applications with reliable database systems.",
     'My experience includes React.js, JavaScript, C#, ASP.NET Core, SQL Server, and MySQL. I focus on practical software engineering, clean architecture, responsive interfaces, and maintainable application development.',

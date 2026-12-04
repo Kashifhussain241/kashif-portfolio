@@ -1,4 +1,4 @@
-﻿import { ArrowUpRight, Star } from 'lucide-react';
+import { ArrowUpRight, Star } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ContributionCalendar } from '../../components/ContributionCalendar/ContributionCalendar';
 import { SectionReveal } from '../../components/MotionPrimitives/MotionPrimitives';
