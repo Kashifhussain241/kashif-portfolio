@@ -42,7 +42,7 @@ export function SkillCategory({ group, selectedItem, onSelectItem }: SkillCatego
                   {group.category}
                 </h3>
               </div>
-              <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+              <p className="mt-1 text-[13px] leading-relaxed text-[var(--text-secondary)]">
                 {group.description}
               </p>
             </div>
@@ -73,3 +73,4 @@ export function SkillCategory({ group, selectedItem, onSelectItem }: SkillCatego
     </div>
   );
 }
+

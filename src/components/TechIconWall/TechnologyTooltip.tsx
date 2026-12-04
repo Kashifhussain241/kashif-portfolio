@@ -29,3 +29,4 @@ export function TechnologyTooltip({ visible, name, description }: TechnologyTool
     </AnimatePresence>
   );
 }
+

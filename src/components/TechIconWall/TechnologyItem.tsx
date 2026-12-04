@@ -43,8 +43,11 @@ export function TechnologyItem({ item, isSelected, onSelect }: TechnologyItemPro
         {item.svgPath ? (
           <svg
             viewBox="0 0 24 24"
-            className="h-5 w-5 transition-transform duration-200 group-hover:scale-110"
-            style={{ fill: hovered || isSelected ? item.brandColor : 'currentColor' }}
+            className="h-[22px] w-[22px] transition-transform duration-200 group-hover:scale-110"
+            style={{
+              fill: item.brandColor,
+              opacity: hovered || isSelected ? 1 : 0.85,
+            }}
             aria-hidden="true"
           >
             <path d={item.svgPath} />
@@ -52,7 +55,10 @@ export function TechnologyItem({ item, isSelected, onSelect }: TechnologyItemPro
         ) : (
           <span
             className="font-mono text-xs font-semibold tracking-tight transition-transform duration-200 group-hover:scale-105"
-            style={{ color: hovered || isSelected ? item.brandColor : 'var(--text-primary)' }}
+            style={{
+              color: item.brandColor,
+              opacity: hovered || isSelected ? 1 : 0.88,
+            }}
           >
             {item.badge}
           </span>
@@ -61,3 +67,4 @@ export function TechnologyItem({ item, isSelected, onSelect }: TechnologyItemPro
     </motion.div>
   );
 }
+

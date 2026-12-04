@@ -1,4 +1,4 @@
-﻿import {
+import {
   siBootstrap,
   siCss,
   siDotnet,
@@ -157,7 +157,6 @@ export const skillGroups: SkillGroup[] = [
     category: 'Tools',
     icon: 'tools',
     description: 'Version control, API testing, documentation, and IDEs.',
-    spanWide: true,
     items: [
       {
         name: 'Git',
