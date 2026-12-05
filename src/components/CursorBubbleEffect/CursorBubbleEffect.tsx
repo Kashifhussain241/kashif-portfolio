@@ -14,6 +14,20 @@ interface Particle {
   kind: 'bubble' | 'pop' | 'ambient';
 }
 
+// NEW: tiny black dots that flow up the left and right sides
+interface SideDot {
+  x: number;
+  y: number;
+  vy: number;
+  ix: number; // extra push from the cursor (decays over time)
+  iy: number;
+  radius: number;
+  alpha: number;
+  phase: number;
+  sway: number;
+  side: -1 | 1; // -1 = left edge, 1 = right edge
+}
+
 const PASTEL_COLORS = [
   '131, 169, 139', // Soft sage green
   '35, 122, 80',   // Light forest green
@@ -26,6 +40,11 @@ const PASTEL_COLORS = [
 
 const MAX_PARTICLES = 90;
 const AMBIENT_COUNT = 12;
+
+// NEW: side dot settings
+const DOT_COUNT = 34;
+const DOT_COLOR = '15, 15, 15';
+const DOT_CURSOR_RADIUS = 150; // how far the cursor pushes the dots
 
 export function CursorBubbleEffect() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -73,6 +92,103 @@ export function CursorBubbleEffect() {
         kind: 'ambient',
       });
     }
+
+    /* ---------- NEW: tiny black dots on both sides ---------- */
+    // (kept in their own array so they never affect MAX_PARTICLES or the bubbles)
+
+    const rand = (a: number, b: number) => a + Math.random() * (b - a);
+
+    // width of each side strip where the black dots live
+    const sideWidth = () => Math.min(Math.max(width * 0.14, 50), 200);
+
+    const dotX = (side: -1 | 1) => {
+      const w = sideWidth();
+      return side === -1 ? rand(4, w) : rand(width - w, width - 4);
+    };
+
+    const dots: SideDot[] = [];
+    for (let i = 0; i < DOT_COUNT; i++) {
+      const side: -1 | 1 = Math.random() < 0.5 ? -1 : 1;
+      dots.push({
+        x: dotX(side),
+        y: rand(0, height),
+        vy: -rand(0.2, 0.6),
+        ix: 0,
+        iy: 0,
+        radius: rand(1.4, 2.8),
+        alpha: rand(0.55, 0.9),
+        phase: rand(0, Math.PI * 2),
+        sway: rand(0.4, 1),
+        side,
+      });
+    }
+
+    let dotMouseX = -9999;
+    let dotMouseY = -9999;
+    let tick = 0;
+
+    const onDotMove = (e: MouseEvent) => {
+      dotMouseX = e.clientX;
+      dotMouseY = e.clientY;
+    };
+    const onDotLeave = (e: MouseEvent) => {
+      // only when the pointer really leaves the window
+      if (!e.relatedTarget) {
+        dotMouseX = -9999;
+        dotMouseY = -9999;
+      }
+    };
+    const onDotResize = () => {
+      for (const d of dots) d.x = dotX(d.side);
+    };
+
+    window.addEventListener('mousemove', onDotMove, { passive: true });
+    document.addEventListener('mouseout', onDotLeave, { passive: true });
+    window.addEventListener('resize', onDotResize, { passive: true });
+
+    const drawDots = () => {
+      tick += 1;
+      const sw = sideWidth();
+
+      for (const d of dots) {
+        // cursor pushes nearby dots away, then they ease back
+        const dx = d.x - dotMouseX;
+        const dy = d.y - dotMouseY;
+        const dist = Math.hypot(dx, dy);
+        if (dist < DOT_CURSOR_RADIUS && dist > 0.01) {
+          const force = (1 - dist / DOT_CURSOR_RADIUS) * 0.9;
+          d.ix += (dx / dist) * force;
+          d.iy += (dy / dist) * force;
+        }
+        d.ix *= 0.93;
+        d.iy *= 0.93;
+
+        // gentle sway + soft pull back toward its side strip
+        const centerLine = d.side === -1 ? sw * 0.5 : width - sw * 0.5;
+        const pull = (centerLine - d.x) * 0.002;
+        const vx = Math.sin(tick * 0.015 + d.phase) * 0.25 * d.sway + pull;
+
+        d.x += vx + d.ix;
+        d.y += d.vy + d.iy;
+
+        // re-enter from the bottom of the same side
+        if (d.y < -20) {
+          d.y = height + 20;
+          d.x = dotX(d.side);
+          d.ix = 0;
+          d.iy = 0;
+        }
+        if (d.y > height + 60) d.y = height + 20;
+
+        const twinkle = 0.8 + Math.sin(tick * 0.03 + d.phase) * 0.2;
+        ctx.fillStyle = `rgba(${DOT_COLOR}, ${d.alpha * twinkle})`;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    /* ---------- Original bubbles (unchanged) ---------- */
 
     const spawnBubble = (x: number, y: number) => {
       if (particles.length >= MAX_PARTICLES) return;
@@ -154,6 +270,9 @@ export function CursorBubbleEffect() {
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
+      // NEW: draw the side dots first
+      drawDots();
+
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
         p.x += p.vx;
@@ -214,6 +333,11 @@ export function CursorBubbleEffect() {
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('click', handleClick);
+
+      // NEW: dot listeners cleanup
+      window.removeEventListener('mousemove', onDotMove);
+      document.removeEventListener('mouseout', onDotLeave);
+      window.removeEventListener('resize', onDotResize);
     };
   }, []);
 
@@ -225,4 +349,3 @@ export function CursorBubbleEffect() {
     />
   );
 }
-
