@@ -20,8 +20,8 @@ export const personalInfo = {
   githubUsername: 'Kashifhussain241',
   linkedin: 'https://www.linkedin.com/in/kashif-hussain-8b131a299/',
   linkedinDisplayName: 'Kashif Hussain',
-  email: '[ADD EMAIL]',
-  whatsapp: '[ADD WHATSAPP LINK]',
+  email: 'kashifdeg9900@gmail.com',
+  whatsapp: 'https://wa.me/923348972838',
   resumeUrl: '/Kashif-Hussain-CV.pdf',
   aboutParagraphs: [
     "I'm Kashif Hussain, a Software Engineering graduate and Full-Stack Developer based in Pakistan. I enjoy designing and developing modern web applications, building scalable backend APIs, and connecting frontend applications with reliable database systems.",

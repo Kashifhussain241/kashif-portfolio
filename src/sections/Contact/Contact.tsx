@@ -27,7 +27,7 @@ export function Contact() {
     if (!hasEmail) {
       setStatus({
         type: 'info',
-        text: 'Direct email address is not configured yet ([ADD EMAIL]). Please reach out via LinkedIn or GitHub above.',
+        text: 'Direct email is temporarily unavailable. Please reach out via LinkedIn or GitHub above.',
       });
       return;
     }

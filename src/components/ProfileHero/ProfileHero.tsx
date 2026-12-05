@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowDownRight, FileText, Mail, MapPin } from 'lucide-react';
 import { siGithub } from 'simple-icons';
+import kashifPhoto from '../../assets/images/kashif.png';
 import { personalInfo } from '../../data/personalInfo';
 import { DottedMatrix } from '../DottedMatrix/DottedMatrix';
 import { HeroIntroAnimation } from '../HeroIntroAnimation/HeroIntroAnimation';
@@ -27,12 +28,14 @@ export function ProfileHero() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             whileHover={{ scale: 1.04 }}
-            className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-full border-2 border-[var(--accent-green)]/30 bg-[var(--bg-surface)] p-1 shadow-[var(--shadow-card)] sm:h-24 sm:w-24"
+            className="relative shrink-0 rounded-[2rem] border border-[var(--grid-border)] bg-[var(--bg-surface)] p-2 shadow-[var(--shadow-card)]"
             aria-label={`${personalInfo.name} profile avatar`}
           >
-            <div className="flex h-full w-full items-center justify-center rounded-full border border-[var(--grid-border)] bg-[var(--bg-surface-tint)] font-mono text-xl font-semibold tracking-tight text-[var(--accent-green-deep)] sm:text-2xl">
-              KH
-            </div>
+            <img
+              src={kashifPhoto}
+              alt={personalInfo.name}
+              className="block h-28 w-auto rounded-[1.5rem] sm:h-32"
+            />
             <span
               className="absolute bottom-1 right-1 h-3 w-3 rounded-full border-2 border-[var(--bg-surface)] bg-[var(--accent-green)]"
               title="Available for opportunities"
